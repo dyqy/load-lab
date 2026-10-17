@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Load Lab</title>
+<link rel="stylesheet" href="/assets/styles.css?v=6">
+</head>
+<body>
+<header class="appbar">
+  <div class="appbar-left">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l4-6 4 4 3-7 4 9"/><path d="M3 20h18"/></svg>
+    </span>
+    <div class="appbar-title">
+      <strong>Local Load Lab</strong>
+      <span class="chip chip-green">localhost only</span>
+    </div>
+  </div>
+  <nav class="appbar-nav" aria-label="Sections">
+    <button type="button" class="navtab is-on" data-tab="configure">Configure</button>
+    <button type="button" class="navtab" data-tab="monitor">Monitor</button>
+    <button type="button" class="navtab" data-tab="reports">Reports</button>
+  </nav>
+  <a class="appbar-host" id="dash-link" href="http://127.0.0.1:8765">
+    <span>Dashboard</span>
+    <strong id="dash-url">127.0.0.1:8765</strong>
+  </a>
+</header>
+
+<div class="env" id="system-bar" aria-live="polite"></div>
+<p class="note" id="bind-note">On this PC: http://127.0.0.1:8765. On your phone, with Tailscale on: <a href="https://kyan-pc.tailc08a45.ts.net/">kyan-pc.tailc08a45.ts.net</a>. A test runs when you press Start.</p>
+<div id="flash" class="flash" hidden role="alert"></div>
+
+<main>
+  <section id="tab-configure">
+    <div class="config-grid">
+      <article class="panel start-panel">
+        <div class="panel-head">
+          <h2>Start a load test</h2>
+          <button type="button" class="btn btn-ghost" id="use-demo">Try the local demo</button>
+        </div>
+        <p class="demo-flag" id="demo-flag" hidden>Demo data. Harbor Notes is the fixture included on this computer, not your website.</p>
+
+        <label class="field" for="target-url">
+          <span class="field-label">Host — the website to test</span>
+          <input id="target-url" type="url" placeholder="https://staging.example.com/" autocomplete="off" required>
+          <span class="field-hint" id="host-note">We only send traffic to this hostname.</span>
+        </label>
+
+        <div class="field">
+          <span class="field-label">Test type</span>
+          <div class="templates" id="templates" role="radiogroup" aria-label="Test templates"></div>
+          <p class="explain" id="template-explain" hidden></p>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Load</span>
+          <div class="load-row">
+            <label class="load-cell" for="virtual-users">
+              <span id="users-label">Number of users</span>
+              <input id="virtual-users" type="number" min="1" max="5000" value="10">
+              <small id="users-hint">Peak concurrent users (max 300 on one PC)</small>
+            </label>
+            <label class="load-cell" for="ramp-up">
+              <span>Ramp-up (seconds)</span>
+              <input id="ramp-up" type="number" min="0" max="1800" value="5">
+              <small id="ramp-hint">Time to reach full users. 0 starts them all at once.</small>
+            </label>
+            <label class="load-cell" for="duration">
+              <span>Run time (seconds)</span>
+              <input id="duration" type="number" min="1" max="1800" value="30">
+              <small id="duration-hint">How long to hold the load.</small>
+            </label>
+          </div>
+          <p class="field-hint" id="ga-plan" hidden></p>
+          <label class="check" id="keep-going-wrap" hidden><input id="keep-going" type="checkbox"> Keep going until I press Stop</label>
+        </div>
+
+        <div class="setup-callout" id="browser-setup" hidden>
+          <div class="setup-head">
+            <strong id="browser-setup-title">Browser support needed</strong>
+            <button type="button" class="btn btn-primary btn-sm" id="install-browser">Install browser support</button>
+          </div>
+          <p class="setup-text" id="browser-setup-text">This test runs real Chromium browsers so the visits show up in Google Analytics. Chromium is not installed yet.</p>
+          <pre class="setup-log" id="install-log" hidden></pre>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Confirm</span>
+          <div id="issues" class="issues" aria-live="polite"></div>
+          <label class="check"><input id="auth" type="checkbox"> I own this target, or I have explicit authorization to test it</label>
+          <label class="check" id="same-wrap" hidden><input id="same-machine" type="checkbox"> I understand this target is on the same computer as the generator</label>
+          <label class="check" id="high-wrap" hidden><input id="high-load" type="checkbox"> I acknowledge values above the normal safety limits</label>
+          <label class="check" id="sensitive-wrap" hidden><input id="sensitive" type="checkbox"> I acknowledge sensitive paths such as checkout, payment, or delete</label>
+          <label class="check" id="analytics-wrap" hidden><input id="analytics-ack" type="checkbox"> I accept that this can write real hits to the site's Google Analytics property</label>
+          <label class="check" id="proxy-wrap" hidden><input id="proxy-ack" type="checkbox"> I accept that the proxy changes the network path being measured</label>
+        </div>
+
+        <button type="button" class="btn btn-start" id="start">Start test</button>
+        <p class="field-hint" id="start-note">Normal limits: 25 users, 20 iterations/s, 180 seconds, 2 browser workers.</p>
+      </article>
+
+      <aside class="side-note">
+        <div class="kv"><span>k6</span><strong id="side-k6">—</strong></div>
+        <div class="kv"><span>Browser</span><strong id="side-browser">—</strong></div>
+        <div class="kv"><span>This PC</span><strong id="side-machine">—</strong></div>
+        <p class="field-hint">Everything runs on this computer from one connection. One machine and one IP cannot imitate a real crowd from many locations.</p>
+      </aside>
+    </div>
+
+    <details class="advanced" id="advanced">
+      <summary>
+        <span class="adv-title">Advanced settings</span>
+        <span class="field-hint">Allowlist, presets, load shape, journey steps, thresholds — the test type already fills these in</span>
+      </summary>
+      <div class="adv-grid">
+        <div class="stack">
+          <article class="panel">
+            <h3>Target details</h3>
+            <label class="field" for="allowed-hosts"><span class="field-label">Allowed hostnames</span>
+              <textarea id="allowed-hosts" rows="2" placeholder="staging.example.com"></textarea>
+            </label>
+            <label class="field" for="path-prefixes"><span class="field-label">Allowed path prefixes</span>
+              <input id="path-prefixes" value="/" autocomplete="off">
+            </label>
+            <label class="check"><input id="health-check" type="checkbox" checked> Health-check the target before starting</label>
+            <div class="two">
+              <label class="field" for="label"><span class="field-label">Run label</span>
+                <input id="label" maxlength="120" placeholder="Staging smoke">
+              </label>
+              <label class="field" for="engine"><span class="field-label">Engine</span>
+                <select id="engine">
+                  <option value="auto">Auto — k6 if installed</option>
+                  <option value="k6">k6 only</option>
+                  <option value="builtin">Built-in Python engine</option>
+                </select>
+              </label>
+            </div>
+          </article>
+
+          <article class="panel">
+            <h3>Presets</h3>
+            <p class="field-hint">A preset fills the load numbers. It does not start a test. Edit any number before you run it.</p>
+            <div class="presets" id="presets"></div>
+          </article>
+
+          <article class="panel">
+            <h3>Load shape</h3>
+            <div class="two">
+              <label class="field" for="mode"><span class="field-label">Scheduling</span>
+                <select id="mode">
+                  <option value="concurrency">Concurrency — virtual users loop</option>
+                  <option value="arrival_rate">Arrival rate — iterations per second</option>
+                </select>
+              </label>
+              <label class="field" for="workload"><span class="field-label">Workload</span>
+                <select id="workload">
+                  <option value="single_request">Single request — one iteration, one call</option>
+                  <option value="journey">Journey — several requests per iteration</option>
+                </select>
+              </label>
+            </div>
+            <p class="field-hint" id="rate-hint">Virtual users, iterations per second, and HTTP requests per second are different. The monitor shows the observed HTTP rate on its own.</p>
+            <div class="four">
+              <label class="field" for="iteration-rate"><span class="field-label">Iterations/s</span>
+                <input id="iteration-rate" type="number" min="0" max="200" step="1" placeholder="Arrival mode">
+              </label>
+              <label class="field" for="ramp-down"><span class="field-label">Ramp down (s)</span>
+                <input id="ramp-down" type="number" min="0" max="1800" value="0">
+              </label>
+              <label class="field" for="warmup"><span class="field-label">Warm-up (s)</span>
+                <input id="warmup" type="number" min="0" max="1800" value="0">
+              </label>
+              <label class="field" for="think"><span class="field-label">Think time (s)</span>
+                <input id="think" type="number" min="0" max="30" step="0.1" value="0.2">
+              </label>
+              <label class="field" for="max-duration"><span class="field-label">Max duration (s)</span>
+                <input id="max-duration" type="number" min="1" max="1800" value="60">
+              </label>
+            </div>
+            <div id="stage-wrap" hidden>
+              <div class="panel-head">
+                <h4>Explicit stages</h4>
+                <button type="button" class="btn btn-ghost btn-sm" id="clear-stages">Use simple ramp</button>
+              </div>
+              <p class="field-hint">Stages replace the simple ramp. The first stage climbs from zero to its target.</p>
+              <div id="stages"></div>
+              <button type="button" class="btn btn-ghost btn-sm" id="add-stage">Add stage</button>
+            </div>
+          </article>
+
+          <article class="panel">
+            <h3>Journey &amp; browser</h3>
+            <p class="field-hint">HTTP mode requests each path and checks the response. Browser and analytics modes run real Chromium, execute the site's JavaScript, and let analytics tags fire.</p>
+            <div class="two">
+              <label class="field" for="execution"><span class="field-label">Execution</span>
+                <select id="execution">
+                  <option value="http">HTTP only</option>
+                  <option value="browser">Browser only</option>
+                  <option value="hybrid">Hybrid — HTTP load plus a few browsers</option>
+                  <option value="analytics">Analytics — browsers that register in GA</option>
+                </select>
+              </label>
+              <label class="field" for="browser-workers"><span class="field-label">Browser workers</span>
+                <input id="browser-workers" type="number" min="0" max="6" value="0">
+              </label>
+            </div>
+            <label class="field" for="explore-pages"><span class="field-label">Auto-browse internal links per visit</span>
+              <input id="explore-pages" type="number" min="0" max="20" value="0">
+              <span class="field-hint">In browser or analytics mode, each visitor opens the homepage then clicks this many internal links. Leave journey steps empty to use it.</span>
+            </label>
+            <div class="row-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="load-journey">Load demo journey</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="record-start">Record in a browser window</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="record-stop" hidden>Finish recording</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="add-step">Add step</button>
+            </div>
+            <div id="steps"></div>
+            <div class="two">
+              <label class="field" for="username"><span class="field-label">Test username</span>
+                <input id="username" autocomplete="off">
+              </label>
+              <label class="field" for="password"><span class="field-label">Test password</span>
+                <input id="password" type="password" autocomplete="new-password">
+              </label>
+            </div>
+            <p class="field-hint">The password stays in memory for a fill step marked secret. It is never written into reports, k6 scripts, or the log.</p>
+          </article>
+
+          <article class="panel">
+            <h3>Thresholds &amp; safety</h3>
+            <div class="four">
+              <label class="field" for="error-rate"><span class="field-label">Max error rate</span>
+                <input id="error-rate" type="number" min="0" max="1" step="0.01" value="0.05">
+              </label>
+              <label class="field" for="p95"><span class="field-label">p95 limit (ms)</span>
+                <input id="p95" type="number" min="1" max="120000" value="800">
+              </label>
+              <label class="field" for="p99"><span class="field-label">p99 limit (ms)</span>
+                <input id="p99" type="number" min="1" max="120000" value="1500">
+              </label>
+              <label class="field" for="timeout"><span class="field-label">Timeout (ms)</span>
+                <input id="timeout" type="number" min="100" max="120000" value="10000">
+              </label>
+              <label class="field" for="cpu-stop"><span class="field-label">Stop above CPU %</span>
+                <input id="cpu-stop" type="number" min="50" max="100" placeholder="Warn only">
+              </label>
+              <label class="field" for="memory-stop"><span class="field-label">Stop above mem %</span>
+                <input id="memory-stop" type="number" min="50" max="100" placeholder="Warn only">
+              </label>
+            </div>
+            <label class="check"><input id="abort-threshold" type="checkbox" checked> Stop when the error rate or p95 stays past the limit</label>
+            <label class="check"><input id="download-assets" type="checkbox"> Download same-host static assets</label>
+            <label class="check"><input id="reset-cookies" type="checkbox" checked> Reset cookies at the start of each iteration</label>
+            <label class="field" for="proxy-url"><span class="field-label">Optional proxy URL</span>
+              <input id="proxy-url" placeholder="Leave empty. A proxy changes what you measure.">
+            </label>
+            <label class="field" for="notes"><span class="field-label">Notes</span>
+              <textarea id="notes" rows="3" maxlength="2000"></textarea>
+            </label>
+          </article>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section id="tab-monitor" hidden>
+    <div class="monitor-head">
+      <div>
+        <p class="kicker" id="run-kicker">No active test</p>
+        <h2 id="run-title">Waiting</h2>
+      </div>
+      <button type="button" class="btn btn-stop" id="stop" disabled>Stop test</button>
+    </div>
+    <div class="kpis" id="statusbar" aria-live="polite"></div>
+    <div class="charts">
+      <article class="panel chart-card">
+        <h3>Requests / second</h3>
+        <canvas id="chart-rps" height="170"></canvas>
+      </article>
+      <article class="panel chart-card">
+        <h3>Response time p95 (ms)</h3>
+        <canvas id="chart-latency" height="170"></canvas>
+      </article>
+      <article class="panel chart-card">
+        <h3>Users</h3>
+        <canvas id="chart-users" height="170"></canvas>
+      </article>
+    </div>
+    <article class="panel">
+      <h3>Statistics</h3>
+      <div class="table-scroll"><table class="stats-table" id="stats-table"></table></div>
+    </article>
+    <div class="metrics" id="metrics"></div>
+    <div class="split-panels">
+      <article class="panel">
+        <h3>Status codes</h3>
+        <div id="statuses"></div>
+        <h3>Browser</h3>
+        <div id="browser-panel"></div>
+      </article>
+      <article class="panel">
+        <h3>Log</h3>
+        <pre id="log" class="log" aria-live="polite"></pre>
+      </article>
+    </div>
+  </section>
+
+  <section id="tab-reports" hidden>
+    <article class="panel">
+      <h2>Completed runs</h2>
+      <div id="report-list"></div>
+    </article>
+    <article class="panel" id="report-detail" hidden></article>
+  </section>
+</main>
+
+<script src="/assets/app.js?v=12"></script>
+</body>
+</html>

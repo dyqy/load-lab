@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Local Load Lab report 20261017-115456-43187e</title>
+<style>
+  body { margin: 0; background: #14160f; color: #f3ead6; font-family: Georgia, "Palatino Linotype", serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 48px 24px 80px; }
+  p.kicker { letter-spacing: 0.16em; text-transform: uppercase; font-family: Consolas, monospace; font-size: 12px; color: #e2a23a; }
+  h1 { font-weight: 500; font-size: 48px; margin: 8px 0 0; }
+  h2 { font-size: 22px; margin-top: 36px; }
+  .banner { border: 1px solid #e2a23a; padding: 10px 14px; color: #e2a23a; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th, td { text-align: left; padding: 8px 0; border-bottom: 1px solid #34382a; vertical-align: top; }
+  th { width: 46%; color: #b4aa92; font-weight: 500; }
+  li { margin: 8px 0; line-height: 1.45; }
+  code { font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Local Load Lab · DEMO DATA — local Harbor Notes fixture.</p>
+  <h1>Run 20261017-115456-43187e</h1>
+  <p class="banner">DEMO DATA — local Harbor Notes fixture. Configured load, delivered load, responses, and generator resources are separate sections below.</p>
+  <h2>Delivery and responses</h2>
+  <table><tr><th>Status</th><td>passed</td></tr><tr><th>Engine</th><td>k6</td></tr><tr><th>Target</th><td>http://127.0.0.1:8766/</td></tr><tr><th>Mode</th><td>concurrency</td></tr><tr><th>Workload</th><td>single_request</td></tr><tr><th>Started</th><td>2026-10-17T11:54:56+10:00</td></tr><tr><th>Ended</th><td>2026-10-17T11:55:02+10:00</td></tr><tr><th>HTTP requests</th><td>3639</td></tr><tr><th>Observed HTTP requests/s</th><td>909.509</td></tr><tr><th>Iterations/s</th><td>909.509</td></tr><tr><th>Configured iteration rate</th><td>—</td></tr><tr><th>Failed HTTP requests</th><td>0</td></tr><tr><th>Timeouts</th><td>0</td></tr><tr><th>Connection errors</th><td>0</td></tr><tr><th>Dropped iterations</th><td>0</td></tr><tr><th>Peak virtual users</th><td>2</td></tr><tr><th>p50 ms</th><td>0.5</td></tr><tr><th>p90 ms</th><td>1.003</td></tr><tr><th>p95 ms</th><td>1.302</td></tr><tr><th>p99 ms</th><td>3.008</td></tr><tr><th>Checks failed</th><td>0</td></tr><tr><th>Journeys failed</th><td>0</td></tr><tr><th>Bytes received</th><td>6353694</td></tr><tr><th>CPU %</th><td>73.0</td></tr><tr><th>Memory %</th><td>76.9</td></tr><tr><th>Generator CPU % of machine</th><td>5.3</td></tr></table>
+  <h2>Status codes</h2>
+  <ul><li>HTTP 200: 3639</li></ul>
+  <h2>Thresholds</h2>
+  <ul><li>http_req_duration p(95)&lt;2000: met</li><li>http_req_duration p(99)&lt;4000: met</li><li>http_req_failed rate&lt;0.5: met</li></ul>
+  <h2>Server-side measurements</h2>
+  <p>{
+  &quot;available&quot;: true,
+  &quot;source&quot;: &quot;local demo /health counter&quot;,
+  &quot;requests_at_start&quot;: 2,
+  &quot;requests_at_end&quot;: 3642,
+  &quot;requests_during_run&quot;: 3639,
+  &quot;note&quot;: &quot;The closing counter request is subtracted. This is a direct measurement of the included demo, not of an external server.&quot;
+}</p>
+  <h2>Interpretation</h2>
+  <ul><li>Demo data: this run targeted the included Harbor Notes fixture on this computer, not an external website.</li><li>Concurrency mode kept up to 2 virtual users in a closed loop. The peak observed concurrency was 2. Observed HTTP throughput was 909.509 requests/s across 3639 requests.</li><li>The target returned 3639 responses counted as successful and 0 failed (0.0% of HTTP requests). Timeouts: 0. Connection errors: 0. Latency p50 0.5 ms, p95 1.302 ms, p99 3.008 ms.</li><li>On this computer, CPU was 73.0% and memory was 76.9% at the last sample. The generator process tree was about 5.3% of machine CPU and 65.3 MB. The generator figure includes the local dashboard process.</li><li>These samples do not show the generator as the limit. They also do not identify a server-side bottleneck. CPU, database, and application metrics from the target were not collected unless a figure below says they were measured directly.</li><li>The local demo counted 3639 requests on its own side. That counter is a direct measurement of the fixture. It can differ from the client count because of the health check, blocked calls, and requests still in flight.</li><li>The target and the generator shared this computer, so the numbers mix client load with server load.</li><li>The highest virtual-user count in this run is not a universal capacity. Capacity depends on the journey, the thresholds you chose, caching, where the generator sits, and the infrastructure under the site.</li></ul>
+</main>
+</body>
+</html>

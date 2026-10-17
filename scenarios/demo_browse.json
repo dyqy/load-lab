@@ -1,0 +1,13 @@
+{
+  "id": "demo_browse",
+  "name": "Harbor Notes browse",
+  "demo": true,
+  "summary": "Homepage, guide, expand, harmless search, then home. Paths match the local demo fixture.",
+  "steps": [
+    {"action": "open", "path": "/", "selector": "body", "expect_status": 200, "expect_text": "Harbor Notes"},
+    {"action": "click_link", "path": "/guide", "selector": "a#nav-guide", "expect_status": 200, "expect_text": "Field guide"},
+    {"action": "click", "path": "/guide", "selector": "#expand", "expect_status": 200, "expect_text": "Capacity notes"},
+    {"action": "search", "path": "/search", "selector": "input[name='q']", "submit_selector": "#search-submit", "text": "capacity", "expect_status": 200, "expect_text": "Results for capacity"},
+    {"action": "click_link", "path": "/", "selector": "a#nav-home", "expect_status": 200, "expect_text": "Harbor Notes"}
+  ]
+}

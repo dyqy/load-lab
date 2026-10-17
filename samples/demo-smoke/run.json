@@ -1,0 +1,389 @@
+{
+  "id": "20261017-115456-43187e",
+  "status": "passed",
+  "engine": "k6",
+  "demo": true,
+  "same_machine": true,
+  "warnings": [
+    "The target is on this computer. The generator and the site share CPU, memory, and the network stack, so this is not a measurement of a separate server.",
+    "Machine-wide HTTP_PROXY settings are ignored so they do not silently sit in the measurement path.",
+    "CPU and memory limits warn by default. Set a stop percentage if you want the run to end when this PC is saturated."
+  ],
+  "created_at": "2026-10-17T11:54:56+10:00",
+  "started_at": "2026-10-17T11:54:56+10:00",
+  "ended_at": "2026-10-17T11:55:02+10:00",
+  "error": null,
+  "stop_reason": null,
+  "config": {
+    "label": "Harbor Notes demo smoke",
+    "target_url": "http://127.0.0.1:8766/",
+    "allowed_hosts": [
+      "127.0.0.1"
+    ],
+    "allowed_path_prefixes": [
+      "/"
+    ],
+    "health_check": true,
+    "authorization_acknowledged": true,
+    "same_machine_acknowledged": true,
+    "acknowledge_high_load": false,
+    "acknowledge_sensitive_paths": false,
+    "analytics_risk_acknowledged": false,
+    "proxy_acknowledged": false,
+    "mode": "concurrency",
+    "workload": "single_request",
+    "virtual_users": 2,
+    "iteration_rate": null,
+    "duration_seconds": 4,
+    "ramp_up_seconds": 0,
+    "ramp_down_seconds": 0,
+    "warmup_seconds": 0,
+    "think_time_seconds": 0.0,
+    "max_duration_seconds": 20,
+    "max_error_rate": 0.5,
+    "p95_ms": 2000,
+    "p99_ms": 4000,
+    "request_timeout_ms": 3000,
+    "download_assets": false,
+    "reset_cookies": true,
+    "abort_on_threshold": false,
+    "cpu_stop_percent": null,
+    "memory_stop_percent": null,
+    "engine_preference": "k6",
+    "execution": "http",
+    "browser_workers": 0,
+    "proxy_url": null,
+    "steps": [],
+    "stages": null,
+    "preset": null,
+    "notes": "",
+    "test_username": null,
+    "has_test_password": false
+  },
+  "plan": {
+    "stages": [
+      {
+        "duration_seconds": 4,
+        "target": 2.0
+      }
+    ],
+    "total_seconds": 4,
+    "peak": 2.0,
+    "constant": true,
+    "explicit_stages": false
+  },
+  "live": {
+    "elapsed_seconds": 5.66,
+    "http_requests": 3639,
+    "http_failures": 0,
+    "http_rps": 909.509,
+    "window_rps": 1147.0,
+    "iterations": 3639,
+    "iteration_rps": 909.509,
+    "dropped_iterations": 0,
+    "timeouts": 0,
+    "connection_errors": 0,
+    "status_codes": {
+      "200": 3639
+    },
+    "latency_ms": {
+      "avg": 1.791,
+      "med": 0.5,
+      "min": 0.0,
+      "max": 724.495,
+      "p90": 1.003,
+      "p95": 1.302,
+      "p99": 3.008
+    },
+    "checks_passed": 3639,
+    "checks_failed": 0,
+    "failed_checks": {},
+    "journeys_passed": 0,
+    "journeys_failed": 0,
+    "bytes_sent": 320232,
+    "bytes_received": 6353694,
+    "vus": 2,
+    "vus_max": 2,
+    "resources": {
+      "cpu_percent": 73.0,
+      "memory_percent": 76.9,
+      "memory_used_mb": 24495,
+      "memory_total_mb": 31862,
+      "engine_cpu_percent_of_machine": 5.3,
+      "engine_memory_mb": 65.3,
+      "cpu_count": 8
+    },
+    "generator_saturated": false,
+    "saturation_reason": null,
+    "planned_seconds": 4,
+    "configured_iteration_rate": null,
+    "series": [
+      {
+        "t": 0,
+        "rps": 0,
+        "p95": null,
+        "errors": 0,
+        "vus": 0,
+        "cpu": 89.7,
+        "memory": 77.0,
+        "iterations": 0
+      },
+      {
+        "t": 1,
+        "rps": 383.0,
+        "p95": 3.007,
+        "errors": 0,
+        "vus": 0,
+        "cpu": 87.1,
+        "memory": 77.0,
+        "iterations": 383
+      },
+      {
+        "t": 2,
+        "rps": 371.0,
+        "p95": 2.453,
+        "errors": 0,
+        "vus": 2,
+        "cpu": 92.5,
+        "memory": 77.0,
+        "iterations": 987
+      },
+      {
+        "t": 3,
+        "rps": 822.0,
+        "p95": 1.504,
+        "errors": 0,
+        "vus": 2,
+        "cpu": 89.8,
+        "memory": 77.1,
+        "iterations": 2258
+      },
+      {
+        "t": 4,
+        "rps": 797.0,
+        "p95": 1.5,
+        "errors": 0,
+        "vus": 2,
+        "cpu": 89.4,
+        "memory": 76.9,
+        "iterations": 3288
+      }
+    ]
+  },
+  "summary": {
+    "elapsed_seconds": 5.66,
+    "http_requests": 3639,
+    "http_failures": 0,
+    "http_rps": 909.509,
+    "window_rps": 1147.0,
+    "iterations": 3639,
+    "iteration_rps": 909.509,
+    "dropped_iterations": 0,
+    "timeouts": 0,
+    "connection_errors": 0,
+    "status_codes": {
+      "200": 3639
+    },
+    "latency_ms": {
+      "avg": 1.791,
+      "med": 0.5,
+      "min": 0.0,
+      "max": 724.495,
+      "p90": 1.003,
+      "p95": 1.302,
+      "p99": 3.008
+    },
+    "checks_passed": 3639,
+    "checks_failed": 0,
+    "failed_checks": {},
+    "journeys_passed": 0,
+    "journeys_failed": 0,
+    "bytes_sent": 320232,
+    "bytes_received": 6353694,
+    "vus": 2,
+    "vus_max": 2,
+    "resources": {
+      "cpu_percent": 73.0,
+      "memory_percent": 76.9,
+      "memory_used_mb": 24495,
+      "memory_total_mb": 31862,
+      "engine_cpu_percent_of_machine": 5.3,
+      "engine_memory_mb": 65.3,
+      "cpu_count": 8
+    },
+    "generator_saturated": false,
+    "saturation_reason": null,
+    "planned_seconds": 4,
+    "configured_iteration_rate": null,
+    "series": [
+      {
+        "t": 0,
+        "rps": 0,
+        "p95": null,
+        "errors": 0,
+        "vus": 0,
+        "cpu": 89.7,
+        "memory": 77.0,
+        "iterations": 0
+      },
+      {
+        "t": 1,
+        "rps": 383.0,
+        "p95": 3.007,
+        "errors": 0,
+        "vus": 0,
+        "cpu": 87.1,
+        "memory": 77.0,
+        "iterations": 383
+      },
+      {
+        "t": 2,
+        "rps": 371.0,
+        "p95": 2.453,
+        "errors": 0,
+        "vus": 2,
+        "cpu": 92.5,
+        "memory": 77.0,
+        "iterations": 987
+      },
+      {
+        "t": 3,
+        "rps": 822.0,
+        "p95": 1.504,
+        "errors": 0,
+        "vus": 2,
+        "cpu": 89.8,
+        "memory": 77.1,
+        "iterations": 2258
+      },
+      {
+        "t": 4,
+        "rps": 797.0,
+        "p95": 1.5,
+        "errors": 0,
+        "vus": 2,
+        "cpu": 89.4,
+        "memory": 76.9,
+        "iterations": 3288
+      }
+    ]
+  },
+  "interpretation": [
+    "Demo data: this run targeted the included Harbor Notes fixture on this computer, not an external website.",
+    "Concurrency mode kept up to 2 virtual users in a closed loop. The peak observed concurrency was 2. Observed HTTP throughput was 909.509 requests/s across 3639 requests.",
+    "The target returned 3639 responses counted as successful and 0 failed (0.0% of HTTP requests). Timeouts: 0. Connection errors: 0. Latency p50 0.5 ms, p95 1.302 ms, p99 3.008 ms.",
+    "On this computer, CPU was 73.0% and memory was 76.9% at the last sample. The generator process tree was about 5.3% of machine CPU and 65.3 MB. The generator figure includes the local dashboard process.",
+    "These samples do not show the generator as the limit. They also do not identify a server-side bottleneck. CPU, database, and application metrics from the target were not collected unless a figure below says they were measured directly.",
+    "The local demo counted 3639 requests on its own side. That counter is a direct measurement of the fixture. It can differ from the client count because of the health check, blocked calls, and requests still in flight.",
+    "The target and the generator shared this computer, so the numbers mix client load with server load.",
+    "The highest virtual-user count in this run is not a universal capacity. Capacity depends on the journey, the thresholds you chose, caching, where the generator sits, and the infrastructure under the site."
+  ],
+  "thresholds": [
+    {
+      "metric": "http_req_duration",
+      "threshold": "p(95)<2000",
+      "ok": true
+    },
+    {
+      "metric": "http_req_duration",
+      "threshold": "p(99)<4000",
+      "ok": true
+    },
+    {
+      "metric": "http_req_failed",
+      "threshold": "rate<0.5",
+      "ok": true
+    }
+  ],
+  "comparison": null,
+  "server_side": {
+    "available": true,
+    "source": "local demo /health counter",
+    "requests_at_start": 2,
+    "requests_at_end": 3642,
+    "requests_during_run": 3639,
+    "note": "The closing counter request is subtracted. This is a direct measurement of the included demo, not of an external server."
+  },
+  "logs": [
+    "2026-10-17T11:54:56+10:00 Run created. Nothing starts until this call, and nothing starts when the dashboard opens.",
+    "2026-10-17T11:54:56+10:00 Health check returned HTTP 200.",
+    "2026-10-17T11:54:56+10:00 Started with k6. Planned duration 4s.",
+    "/\\      Grafana   /\u203e\u203e/",
+    "/\\  /  \\     |\\  __   /  /",
+    "/  \\/    \\    | |/ /  /   \u203e\u203e\\",
+    "/          \\   |   (  |  (\u203e)  |",
+    "/ __________ \\  |_|\\_\\  \\_____/",
+    "execution: local",
+    "script: script.js",
+    "output: json (metrics.ndjson)",
+    "scenarios: (100.00%) 1 scenario, 2 max VUs, 9s max duration (incl. graceful stop):",
+    "* load: 2 looping VUs for 4s (gracefulStop: 5s)",
+    "t=0s vus=0 http_rps=0.0 p95=None failures=0",
+    "load   [  25% ] 2 VUs  1.0s/4s",
+    "load   [  50% ] 2 VUs  2.0s/4s",
+    "t=2s vus=2 http_rps=373.722 p95=2.453 failures=0",
+    "Generator pressure: system CPU is at or above 90 percent",
+    "load   [  75% ] 2 VUs  3.0s/4s",
+    "load   [ 100% ] 2 VUs  4.0s/4s",
+    "load \u2713 [ 100% ] 2 VUs  4s",
+    "t=5s vus=2 http_rps=664.042 p95=1.5 failures=0"
+  ],
+  "series": [
+    {
+      "t": 0,
+      "rps": 0,
+      "p95": null,
+      "errors": 0,
+      "vus": 0,
+      "cpu": 89.7,
+      "memory": 77.0,
+      "iterations": 0
+    },
+    {
+      "t": 1,
+      "rps": 383.0,
+      "p95": 3.007,
+      "errors": 0,
+      "vus": 0,
+      "cpu": 87.1,
+      "memory": 77.0,
+      "iterations": 383
+    },
+    {
+      "t": 2,
+      "rps": 371.0,
+      "p95": 2.453,
+      "errors": 0,
+      "vus": 2,
+      "cpu": 92.5,
+      "memory": 77.0,
+      "iterations": 987
+    },
+    {
+      "t": 3,
+      "rps": 822.0,
+      "p95": 1.504,
+      "errors": 0,
+      "vus": 2,
+      "cpu": 89.8,
+      "memory": 77.1,
+      "iterations": 2258
+    },
+    {
+      "t": 4,
+      "rps": 797.0,
+      "p95": 1.5,
+      "errors": 0,
+      "vus": 2,
+      "cpu": 89.4,
+      "memory": 76.9,
+      "iterations": 3288
+    }
+  ],
+  "artifacts": {
+    "json": "/api/runs/20261017-115456-43187e/export/json",
+    "csv": "/api/runs/20261017-115456-43187e/export/csv",
+    "html": "/api/runs/20261017-115456-43187e/export/html"
+  },
+  "saturation_noted": true
+}
